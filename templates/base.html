@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Акриловое покрытие ванн{% endblock %}</title>
+    <meta name="description" content="Профессиональное восстановление ванн жидким акрилом. Цены по размерам и цветам.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">
+                <span class="logo__icon">🛁</span>
+                <span class="logo__text">АкрилВанна</span>
+            </a>
+            <nav class="nav">
+                <a href="#services">Услуги</a>
+                <a href="#prices">Цены</a>
+                <a href="#examples">Примеры</a>
+                <a href="#contact" class="nav__cta">Заказать</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p>&copy; {% now "Y" %} АкрилВанна — покрытие ванн акрилом</p>
+            <p class="footer__note">Все цены указаны в рублях. Точная стоимость — после осмотра.</p>
+        </div>
+    </footer>
+</body>
+</html>

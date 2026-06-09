@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero__inner">
+        <div class="hero__content">
+            <span class="hero__badge">Работаем по Москве и области</span>
+            <h1 class="hero__title">Восстановление ванн<br>жидким акрилом</h1>
+            <p class="hero__text">
+                Обновим поверхность ванны за один день — без демонтажа и лишней пыли.
+                Выберите размер и цвет, узнайте точную цену.
+            </p>
+            <div class="hero__actions">
+                <a href="#prices" class="btn btn--primary">Смотреть цены</a>
+                <a href="#contact" class="btn btn--outline">Оставить заявку</a>
+            </div>
+        </div>
+        <div class="hero__visual">
+            <div class="hero__card">
+                <div class="hero__card-icon">✨</div>
+                <h3>Гарантия 3 года</h3>
+                <p>На покрытие и качество работ</p>
+            </div>
+            <div class="hero__card hero__card--accent">
+                <div class="hero__card-icon">⏱</div>
+                <h3>От 4 часов</h3>
+                <p>Ванна готова в день обращения</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__title">Наши услуги</h2>
+            <p class="section__subtitle">Полный комплекс работ по восстановлению ванны</p>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+            <article class="service-card">
+                {% if service.image %}
+                <div class="service-card__image">
+                    <img src="{{ service.image.url }}" alt="{{ service.name }}" loading="lazy">
+                </div>
+                {% endif %}
+                <div class="service-card__body">
+                    <h3 class="service-card__title">{{ service.name }}</h3>
+                    <p class="service-card__desc">{{ service.description }}</p>
+                    <div class="service-card__price">
+                        <span>от</span>
+                        <strong>{{ service.price|floatformat:0 }} ₽</strong>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-message">Услуги пока не добавлены. Зайдите в <a href="/admin/">админку</a>.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="prices" class="section section--alt">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__title">Цены на покрытие акрилом</h2>
+            <p class="section__subtitle">Стоимость зависит от размера ванны и выбранного цвета</p>
+        </div>
+
+        <div class="price-table-wrapper">
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Размер ванны</th>
+                        {% for color in colors %}
+                        <th>
+                            <span class="color-swatch" style="background-color: {{ color.hex_code }}"></span>
+                            {{ color.name }}
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in price_matrix %}
+                    <tr>
+                        <td class="price-table__size">
+                            <strong>{{ row.size.name }}</strong>
+                            {% if row.size.description %}
+                            <span>{{ row.size.description }}</span>
+                            {% endif %}
+                        </td>
+                        {% for cell in row.cells %}
+                        <td class="price-table__price">{{ cell.price|floatformat:0 }} ₽</td>
+                        {% endfor %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="99" class="empty-message">
+                            Цены не заданы. Добавьте размеры и цвета в <a href="/admin/">админке</a>.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="price-legend">
+            {% for color in colors %}
+            <div class="price-legend__item">
+                <span class="color-swatch color-swatch--lg" style="background-color: {{ color.hex_code }}"></span>
+                <span>{{ color.name }}</span>
+                {% if color.price_modifier %}
+                <span class="price-legend__modifier">+{{ color.price_modifier|floatformat:0 }} ₽</span>
+                {% else %}
+                <span class="price-legend__modifier price-legend__modifier--free">базовый</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="examples" class="section">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__title">Примеры работ</h2>
+            <p class="section__subtitle">Реальные проекты с разными размерами и цветами</p>
+        </div>
+        <div class="examples-grid">
+            {% for example in examples %}
+            <article class="example-card">
+                <div class="example-card__image">
+                    <img src="{{ example.image.url }}" alt="{{ example.title }}" loading="lazy">
+                </div>
+                <div class="example-card__body">
+                    <h3>{{ example.title }}</h3>
+                    {% if example.size or example.color %}
+                    <div class="example-card__tags">
+                        {% if example.size %}<span>{{ example.size.name }}</span>{% endif %}
+                        {% if example.color %}
+                        <span class="example-card__color">
+                            <span class="color-swatch" style="background-color: {{ example.color.hex_code }}"></span>
+                            {{ example.color.name }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% if example.description %}
+                    <p>{{ example.description }}</p>
+                    {% endif %}
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-message">Примеры работ пока не добавлены.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section section--contact">
+    <div class="container">
+        <div class="contact-card">
+            <h2>Заказать покрытие ванны</h2>
+            <p>Позвоните или напишите — рассчитаем стоимость и подберём удобное время.</p>
+            <div class="contact-card__info">
+                <a href="tel:+79001234567" class="contact-card__phone">+7 (900) 123-45-67</a>
+                <span class="contact-card__hours">Ежедневно с 9:00 до 21:00</span>
+            </div>
+            <a href="tel:+79001234567" class="btn btn--primary btn--lg">Позвонить сейчас</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
