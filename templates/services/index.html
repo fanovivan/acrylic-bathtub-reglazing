@@ -3,29 +3,39 @@
 
 {% block content %}
 <section class="hero">
-    <div class="container hero__inner">
-        <div class="hero__content">
-            <span class="hero__badge">Работаем по Москве и области</span>
-            <h1 class="hero__title">Восстановление ванн<br>жидким акрилом</h1>
-            <p class="hero__text">
-                Обновим поверхность ванны за один день — без демонтажа и лишней пыли.
-                Выберите размер и цвет, узнайте точную цену.
-            </p>
-            <div class="hero__actions">
-                <a href="#prices" class="btn btn--primary">Смотреть цены</a>
-                <a href="#contact" class="btn btn--outline">Оставить заявку</a>
+    <div class="container">
+        <div class="hero__inner">
+            <div class="hero__content">
+                <span class="hero__badge">Работаем по Москве и области</span>
+                <h1 class="hero__title">Восстановление ванн<br>жидким акрилом</h1>
+                <p class="hero__text">
+                    Обновим поверхность ванны за один день — без демонтажа и лишней пыли.
+                    Выберите размер и цвет, узнайте точную цену.
+                </p>
+                <div class="hero__actions">
+                    <a href="#prices" class="btn btn--primary">Смотреть цены</a>
+                    <a href="#contact" class="btn btn--outline">Оставить заявку</a>
+                </div>
+            </div>
+            <div class="hero__media" aria-hidden="true">
+                <div class="hero__media-glow"></div>
+                <img src="{% static 'images/hero-bathtub.svg' %}" alt="" class="hero__media-img">
             </div>
         </div>
-        <div class="hero__visual">
+        <div class="hero__highlights">
             <div class="hero__card">
-                <div class="hero__card-icon">✨</div>
-                <h3>Гарантия 3 года</h3>
-                <p>На покрытие и качество работ</p>
+                <span class="hero__card-icon" aria-hidden="true">✨</span>
+                <div class="hero__card-body">
+                    <h3>Гарантия 3 года</h3>
+                    <p>На покрытие и качество работ</p>
+                </div>
             </div>
             <div class="hero__card hero__card--accent">
-                <div class="hero__card-icon">⏱</div>
-                <h3>От 4 часов</h3>
-                <p>Ванна готова в день обращения</p>
+                <span class="hero__card-icon" aria-hidden="true">⏱</span>
+                <div class="hero__card-body">
+                    <h3>От 4 часов</h3>
+                    <p>Ванна готова в день обращения</p>
+                </div>
             </div>
         </div>
     </div>

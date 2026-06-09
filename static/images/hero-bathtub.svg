@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" role="img" aria-label="0==0">
+  <defs>
+    <linearGradient id="tub" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="200" cy="270" rx="150" ry="18" fill="#2563eb" fill-opacity="0.12"/>
+  <path d="M70 120 C70 70 120 50 200 50 C280 50 330 70 330 120 L330 200 C330 245 280 270 200 270 C120 270 70 245 70 200 Z" fill="url(#tub)" stroke="#3b82f6" stroke-width="3"/>
+  <path d="M95 130 C95 95 135 80 200 80 C265 80 305 95 305 130" stroke="#60a5fa" stroke-width="2" fill="none"/>
+  <ellipse cx="155" cy="115" rx="35" ry="12" fill="url(#shine)" transform="rotate(-15 155 115)"/>
+  <circle cx="310" cy="145" r="14" fill="#1e40af"/>
+  <circle cx="310" cy="145" r="6" fill="#93c5fd"/>
+  <path d="M55 155 L55 210 C55 230 75 240 90 240" stroke="#3b82f6" stroke-width="8" stroke-linecap="round"/>
+</svg>
